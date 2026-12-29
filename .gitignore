@@ -1,0 +1,68 @@
+# 公开目录只收录课程成果，协作约定和制作工程留在本机
+AGENTS.md
+/工程/
+/*/归档/
+/*/资料/debian13-lab/
+*.html
+*.htm
+
+# macOS 和外接卷元数据
+.DS_Store
+._*
+.AppleDouble/
+.LSOverride
+.Spotlight-V100/
+.TemporaryItems/
+.Trashes/
+.fseventsd/
+.DocumentRevisions-V100/
+.VolumeIcon.icns
+
+# Windows
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# Linux 桌面和网络文件系统
+.directory
+.Trash-*/
+.nfs*
+
+# Office、LibreOffice 和编辑器的锁文件、备份与临时文件
+~$*
+.~lock.*#
+*~
+*.swp
+*.swo
+*.bak
+*.tmp
+*.temp
+*.md.new
+*.log
+tmp/
+temp/
+
+# 本地笔记库、编辑器和缓存
+.obsidian/
+.trash/
+.idea/
+.vscode/
+.cache/
+
+# 课堂实验的本地依赖
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+
+# 本地配置和凭据
+.env
+.env.*
+!.env.example
+private/
+*.key
+*.pem
+*.token
+*.pass
