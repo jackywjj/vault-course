@@ -65,4 +65,4 @@ $check-method 核对 data/method.txt
 
 ---
 
-[上一节](../05-research/21-file-review.md)　·　[返回目录](../index.md)　·　[下一节](../05-research/23-integrity.md)
+[上一节](../05-research/21-file-review.md)　·　[返回目录](../index.md)

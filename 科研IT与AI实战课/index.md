@@ -1,14 +1,14 @@
 # 科研 IT 与 AI 实战课
 
-玩AI的杰克叔叔 · 90 分钟 · 5 个场景 · 25 节 · 29 页课件
+玩AI的杰克叔叔 · 90 分钟 · 4 个场景 · 22 节 · 26 页课件
 
-[课件 PPTX](科研IT与AI实战课.pptx) · [课前准备](labs/prepare.md) · [实验附录](#实验附录)
+[课件 PPTX](科研IT与AI实战课.pptx) · [课前准备](labs/prepare.md) · [Web 应用提示词](#web-应用提示词) · [实验附录](#实验附录)
 
 ## 课程目录
 
-点击节名阅读讲义，点击「注意事项」查看具体的排查步骤。课件前四个场景各有一页注意事项，最后一个场景以电子表格复算收尾。
+点击节名阅读讲义，点击「注意事项」查看具体的排查步骤。每个场景的最后一页汇总注意事项。
 
-[课程导读](#课程导读)　/　[远程访问](#场景一-从校外查看实验室进度)　/　[运行计算](#场景二-在服务器上运行计算)　/　[查询任务](#场景三-查询任务是否完成)　/　[AI 文件核对](#场景四-用-ai-提取并核对文件)　/　[复核耗时](#场景五-复核任务运行耗时)
+[课程导读](#课程导读)　/　[远程访问](#场景一-从校外查看实验室进度)　/　[运行计算](#场景二-在服务器上运行计算)　/　[查询任务](#场景三-查询任务是否完成)　/　[AI 文件核对](#场景四-用-ai-提取并核对文件)
 
 ## 课程导读
 
@@ -55,11 +55,13 @@
 
 本场景的注意事项汇总见课件 P26。
 
-## 场景五 复核任务运行耗时
+## Web 应用提示词
 
-- [23　数据完整性检查](05-research/23-integrity.md) · [注意事项](05-research/23-integrity.md#注意事项)　P27
-- [24　验证 AI 生成的分析脚本](05-research/24-validation.md) · [注意事项](05-research/24-validation.md#注意事项)　P28
-- [25　缺失值与统计口径](05-research/25-missing-values.md) · [注意事项](05-research/25-missing-values.md#注意事项)　P29
+选用 React 前端，再从两套后端中选一套。每份提示词都包含接口约定、三套环境、启动脚本和验收要求。
+
+- [前端 · React、Hooks、Ant Design 与 telemetry](prompts/react.md)
+- [Python 后端 · Flask、SQLAlchemy 与 MySQL](prompts/flask.md)
+- [Node.js 后端 · Express 与 MongoDB](prompts/express.md)
 
 ## 实验附录
 
@@ -67,4 +69,4 @@
 - **远程访问与任务**　[FRP 拓扑图](assets/frp.png) · [双机配置](labs/network.md) · [Linux 日志](labs/linux.md)
 - **数据服务**　[准备环境](labs/database.md) · [MySQL](labs/mysql.md) · [MongoDB](labs/mongodb.md) · [Redis](labs/redis.md)
 - **Web 应用**　[接口与测试](labs/web.md) · [Nginx](labs/proxy.md) · [Node.js 依赖](labs/dependencies.md)
-- **科研复核**　[模拟方法文件、计时数据与复算脚本](labs/research.md)
+- **AI 文件核对**　[模拟方法文件](labs/research.md)

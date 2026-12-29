@@ -22,7 +22,7 @@ import re
 
 names = "network linux database mysql mongodb redis web proxy research dependencies".split()
 docs = [Path("labs", n + ".md").read_text(encoding="utf-8") for n in names]
-if sha256("".join(docs).encode()).hexdigest() != "dd13c660353a288314ac2447363ba3933e745622b1a21f2fbe3fa07d19cb3462":
+if sha256("".join(docs).encode()).hexdigest() != "6d44c6320af37e62ef4ac8a8c9d3c3fa1d60d91beb586274c76b43d9072fdaad":
     raise SystemExit("附录校验失败，请核对下载版本与文件内容")
 files = re.findall(r"^### `([^`\n]+)`\n\n~~~~\w*\n(.*?)^~~~~$", "\n".join(docs), re.M | re.S)
 root = Path("debian13-lab")
@@ -42,12 +42,12 @@ PYTHON
 
 ## 本机自查
 
-预期提取 38 个文件。下面两个命令不依赖第三方包或数据库。
+预期提取 36 个文件。在包含 `debian13-lab` 的目录里执行下面的命令。无需第三方包或数据库。
 
 ```bash
 cd debian13-lab
 python3 web/task.py
-python3 research/check.py --test
+cat data/method.txt
 ```
 
-看到 `R07 done` 和“已拒绝重复轮次”后，可进入[数据完整性检查](../05-research/23-integrity.md)。在本机做离线练习时，用当前 `debian13-lab` 的实际路径替代讲义中的 `/workdisk/debian13-lab`。
+应看到 `R07 done` 和以 `We ran the same task seven times.` 开头的两句英文。可继续[练习文件核对](../05-research/21-file-review.md)。[Web 应用提示词](../index.md#web-应用提示词)用于另建项目，不会在这里生成应用或安装依赖。在本机做离线练习时，用当前 `debian13-lab` 的实际路径替代讲义中的 `/workdisk/debian13-lab`。
