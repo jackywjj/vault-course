@@ -38,6 +38,9 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 load_dotenv(Path(__file__).resolve().parent / 'private' / 'flask.env')
 app = Flask(__name__, static_folder=None)
+# 让 curl 直接显示中文，并按课件中的字段顺序输出。
+app.json.ensure_ascii = False
+app.json.sort_keys = False
 engine = create_engine(os.environ["MYSQL_URL"], pool_pre_ping=True,
                        connect_args={"connect_timeout": 3, "read_timeout": 5})
 cache = Redis.from_url(os.environ["COURSE_REDIS_URL"], decode_responses=True,

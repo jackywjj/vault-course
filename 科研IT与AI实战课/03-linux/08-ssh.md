@@ -47,7 +47,7 @@ cat linux/runs/R07/summary.csv
 
 ## 参考资料
 
-- [Linux 进程查看](https://man7.org/linux/man-pages/man1/ps.1.html)
+- [Debian 13 SSH 客户端手册](https://manpages.debian.org/trixie/openssh-client/ssh.1.en.html)
 - [Debian 13（trixie）发行说明](https://www.debian.org/releases/trixie/)
 
 ---

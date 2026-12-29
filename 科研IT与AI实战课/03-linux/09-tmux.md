@@ -25,7 +25,7 @@ tmux attach -t demo07
 
 计数结束后输入 `exit` 关闭该会话。`tmux ls` 能说明会话是否还在，计算是否成功需要看程序退出状态和输出。机器重启或调度系统终止作业后，tmux 无法恢复进程。
 
-[计数脚本与任务日志](../labs/linux.md)
+[计数脚本](../labs/linux.md)只向终端输出。下一节使用的 R06 和 R07 日志是随课提供的模拟记录，无需运行计数脚本来生成它们。
 
 ## 注意事项
 
@@ -48,7 +48,6 @@ tmux attach -t demo07
 
 - [tmux 手册](https://man.openbsd.org/tmux.1)
 - [Linux 进程查看](https://man7.org/linux/man-pages/man1/ps.1.html)
-- [frp 官方指南，使用 systemd](https://gofrp.org/zh-cn/docs/setup/systemd/)
 
 ---
 

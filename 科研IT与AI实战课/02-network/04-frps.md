@@ -43,11 +43,14 @@ sudo install -d -o root -g frp -m 0750 /etc/frp
 
 ## 校验配置
 
-核对 `frp/frps.toml` 中的 `bindPort` 为 17007，`allowPorts` 只允许 8088，`transport.tls.force` 为 `true`。用服务账户校验配置，确认它能读取所需文件。
+核对 `frp/frps.toml` 中的 `bindPort` 为 17007，`allowPorts` 只允许 8088，`transport.tls.force` 为 `true`。`verify` 用于预先检查配置参数。还要用服务账户逐一检查令牌、证书和私钥的读取权限。下方命令只有在三个文件均可读时才会执行配置校验。
 
 ```bash
 cd /workdisk/debian13-lab
 sudo install -o root -g frp -m 0640 frp/frps.toml /etc/frp/
+sudo -u frp test -r /etc/frp/frp.token &&
+sudo -u frp test -r /etc/frp/frps.crt &&
+sudo -u frp test -r /etc/frp/frps.key &&
 sudo -u frp /usr/local/bin/frps verify -c /etc/frp/frps.toml
 ```
 
@@ -60,7 +63,7 @@ sudo -u frp /usr/local/bin/frps verify -c /etc/frp/frps.toml
 
 ## 课堂自查
 
-在公网机安装 frps，生成令牌和证书，以 frp 账户校验 /etc/frp/frps.toml。
+在公网机安装 frps，生成令牌和证书。以 frp 账户检查文件读取权限，再校验 /etc/frp/frps.toml。
 
 **核对结果**　配置校验通过。只向实验室安全交付 frp.token 和 frps.crt，私钥 frps.key 留在公网机。
 
@@ -74,6 +77,7 @@ sudo -u frp /usr/local/bin/frps verify -c /etc/frp/frps.toml
 - [服务端代理端口限制](https://gofrp.org/zh-cn/docs/features/common/server-manage/)
 - [文件令牌认证](https://gofrp.org/zh-cn/docs/features/common/authentication/)
 - [frp 的 TLS 配置](https://gofrp.org/zh-cn/docs/features/common/network/network-tls/)
+- [frp 配置文件与参数校验](https://gofrp.org/zh-cn/docs/features/common/configure/)
 
 ---
 

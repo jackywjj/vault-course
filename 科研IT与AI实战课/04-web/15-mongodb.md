@@ -6,7 +6,7 @@ MongoDB 的一份任务文档可以直接包含事件数组。读取任务时按
 
 ## 按编号取出文档
 
-在已连接 `course_r07` 的 mongosh 里，使用投影只取需要的字段。
+下面的示例适用于已登录 `course_r07` 的 `mongosh` 会话。投影指定要返回的字段，`_id` 默认保留。如果已按附录退出会话，可直接运行下方的只读命令，查看完整文档并核对相同字段。
 
 ```javascript
 db.tasks.findOne({ _id: "R07" }, { status: 1, events: 1 })

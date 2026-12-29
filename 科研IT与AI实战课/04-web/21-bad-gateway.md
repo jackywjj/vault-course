@@ -39,7 +39,7 @@ curl -i http://127.0.0.1:8081/tasks/R99
 
 ## 课堂自查
 
-对照 error-502.txt 与 proxy_pass，确认目标为 8000，执行 labnginx -t 检查，通过后用 labnginx -s reload 重载。
+对照模拟日志和当前的 proxy_pass，确认实际目标为 8000。仅在配置有误时修正，再用 labnginx -t 检查，通过后用 labnginx -s reload 重载。
 
 **核对结果**　经 8081 查询 R07 应返回 200 和 done，R99 应返回应用定义的 404。
 

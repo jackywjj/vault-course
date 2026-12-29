@@ -16,7 +16,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip check
 ```
 
-读到 `row = session.get(Task, task_id)` 时，分别追踪三种分支。查到任务就读出 `row.status`。查无记录会返回 404。数据库暂时不可用时，接口返回 503，调用方不应把它记成任务不存在。
+读到 `row = session.get(Task, task_id)` 时，分别追踪三种分支。查到任务就读出 `row.status`。查无记录会返回 404。如果缓存未命中且数据库查询失败，接口返回 503。若缓存仍有有效值，应用会直接返回缓存中的状态。
 
 虚拟环境只负责 Python 依赖。应用连接数据库使用本机的 `private/flask.env`，不要把这个文件放入讲义或发给 AI。
 

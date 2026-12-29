@@ -35,7 +35,7 @@ python3 research/check.py data/timings.csv
 
 ## AI 提示词
 
-> 用 Python 验证 run 为 1 至 7 且各出现一次，拒绝重复编号。保留空值，按有效耗时计算平均数，并给出内存测试。
+> 用 Python 检查轮次 1 至 7 是否各出现一次，拒绝重复，保留空值。只对有效计时求均值并测试。
 
 ---
 

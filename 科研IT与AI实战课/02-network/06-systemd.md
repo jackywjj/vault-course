@@ -54,6 +54,7 @@ systemctl is-active frpc.service
 ## 参考资料
 
 - [Debian 13 systemctl](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html)
+- [frp 官方指南，使用 systemd](https://gofrp.org/zh-cn/docs/setup/systemd/)
 
 ---
 

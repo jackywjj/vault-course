@@ -14,16 +14,18 @@
 
 ## 选做 · 用 Python 提交摘录请求
 
-离线阅读即可完成本节。以下代码只用于已获授权、已配置 OpenAI Python SDK 和模型的环境。在线调用可能产生费用，密钥通过环境变量提供。请只发送上面的模拟文字。
+离线阅读即可完成本节。以下代码只用于已获授权、已配置 OpenAI Python SDK 和模型的环境。在线调用可能产生费用，运行前需在本机环境中设置 `OPENAI_API_KEY` 和 `COURSE_MODEL`。后者填写当前账号可用且支持 Responses API 的模型名。请只发送上面的模拟文字，避免把密钥写进代码。
 
 ```python
 import os
 from openai import OpenAI
 
+client = OpenAI()
 method = "We ran the same task seven times. We recorded elapsed time in seconds."
-response = OpenAI().responses.create(
+prompt = "从所附方法段提取任务运行次数、计时单位和硬件配置。逐项附英文原句，缺项写“未说明”。"
+response = client.responses.create(
     model=os.environ["COURSE_MODEL"],
-    instructions="提取运行次数、计时单位和硬件配置。附上原句，缺项写未说明。",
+    instructions=prompt,
     input=method,
     store=False,
 )
@@ -51,7 +53,7 @@ print(response.output_text)
 
 ## 参考资料
 
-- [OpenAI Responses API Python 示例](https://developers.openai.com/api/docs/quickstart/)
+- [OpenAI Responses API Python 示例](https://developers.openai.com/api/docs/quickstart)
 - [Python SDK](https://github.com/openai/openai-python)
 
 ---

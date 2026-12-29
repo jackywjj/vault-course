@@ -11,7 +11,9 @@
 ```bash
 cd /workdisk/debian13-lab/linux
 cat runs/R06/run.txt runs/R06/snapshot.txt
-cat runs/R06/summary.csv runs/R07/summary.csv
+cat runs/R06/summary.csv
+cat runs/R07/run.txt
+cat runs/R07/summary.csv
 df -h runs/R06
 df -i runs/R06
 free -h
@@ -23,7 +25,7 @@ free -h
 | `df -i` | 容量还有余量时，查看是否已耗尽可用的文件索引节点。 |
 | `free -h` | 查看可用内存，和磁盘空间分开判断。 |
 
-快照记录了写入时的 `Errno 28`、磁盘剩余 0 B 和可用内存 6 GiB。先保存日志，与管理员确认可用的输出位置，再用新目录重跑。验收时对照输入行数、输出汇总和结束标记。
+R06 的 `run.txt` 报告写入错误 `Errno 28`。同一时刻的 `snapshot.txt` 记录了磁盘剩余 0 B、可用内存 6 GiB。对照 R07 的日志和汇总表，确认完成标记与输入行数吻合。课堂直接使用这些已有记录，无需重跑任务。
 
 ## 注意事项
 
@@ -34,7 +36,7 @@ free -h
 
 ## 课堂自查
 
-进入 linux 目录，比较 runs/R06/run.txt 和 runs/R07/run.txt，用 df -h 和 df -i 查看当前文件系统。
+进入 linux 目录，对比 R06 与 R07 的 run.txt 和 summary.csv，查看 R06 的 snapshot.txt，再用 df -h 和 df -i 检查当前文件系统。
 
 **核对结果**　R06 在写入时报告磁盘已满，R07 的日志显示任务完成。
 
@@ -45,6 +47,7 @@ free -h
 ## 参考资料
 
 - [文件系统空间检查](https://man7.org/linux/man-pages/man1/df.1.html)
+- [可用内存与 free 命令](https://manpages.debian.org/trixie/procps/free.1.en.html)
 
 ---
 

@@ -51,10 +51,9 @@ python3 check_http.py 3000
 
 ## 参考资料
 
-- [Express 路由](https://expressjs.com/en/guide/routing/)
 - [MongoDB 官方驱动查询](https://www.mongodb.com/docs/drivers/node/current/crud/query/retrieve/)
 - [MongoDB，数据库与集合](https://www.mongodb.com/docs/manual/core/databases-and-collections/)
-- [Express 路由与请求参数](https://expressjs.com/en/guide/routing.html)
+- [Express 路由与请求参数](https://expressjs.com/en/guide/routing/)
 
 ---
 

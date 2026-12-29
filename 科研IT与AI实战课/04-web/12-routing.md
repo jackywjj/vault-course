@@ -48,7 +48,7 @@ flowchart LR
 
 - [Flask 路由](https://flask.palletsprojects.com/en/stable/quickstart/)
 - [SQLAlchemy ORM 入门](https://docs.sqlalchemy.org/en/20/orm/quickstart.html)
-- [Express 路由与请求参数](https://expressjs.com/en/guide/routing.html)
+- [Express 路由与请求参数](https://expressjs.com/en/guide/routing/)
 
 ---
 

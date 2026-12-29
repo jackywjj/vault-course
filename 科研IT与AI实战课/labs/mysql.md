@@ -11,7 +11,9 @@ cd /workdisk/debian13-lab/web
 bash ../quick/repo.sh mysql
 ```
 
-**先限制监听地址，再安装**
+**先确认管理员认证方式，再限制监听地址并安装**
+
+下文默认使用 Unix 套接字认证。若安装程序提示设置 MySQL 的 `root` 密码，按教学机管理员指定的方式选择。使用官方 APT 安装包并选择套接字认证时，在该提示处留空确认。若选择密码认证，按下方说明调整管理员命令。
 
 ```bash
 sudo install -d -m 0755 /etc/mysql/mysql.conf.d
@@ -19,7 +21,7 @@ sudo install -m 0644 config/r07-mysql.cnf /etc/mysql/mysql.conf.d/
 sudo apt install mysql-server
 ```
 
-以下命令假定管理员已配置本机套接字认证。若安装方式不同，请与教学机管理员核对认证方式后再继续。
+使用密码认证时，将下文三条 `sudo mysql --protocol=socket -uroot` 开头的命令改为以 `mysql --protocol=socket -uroot -p` 开头，保留后面的参数和重定向。创建只读账户时使用 `bash mysql-reader.sh --password`。只在交互提示中输入管理员密码。
 
 ```bash
 sudo -u mysql /usr/sbin/mysqld --validate-config &&

@@ -14,7 +14,7 @@ WHERE t.task_id = 'R07'
 ORDER BY e.seq;
 ```
 
-`JOIN` 决定哪些记录能配对，`ORDER BY` 决定显示顺序。检查没有事件的任务时，改用 `LEFT JOIN` 保留任务表的所有记录，再检查事件侧的空值。
+`JOIN` 决定哪些记录能配对，`ORDER BY` 决定显示顺序。检查没有事件的任务时，先去掉 `WHERE t.task_id = 'R07'`，再用 `LEFT JOIN` 保留任务表的所有记录，检查事件侧的空值。
 
 ## 在教学机验证
 
@@ -45,8 +45,8 @@ bash db.sh mysql < query.sql
 ## 参考资料
 
 - [MySQL 表和约束](https://dev.mysql.com/doc/refman/8.4/en/create-table.html)
-- [视图](https://dev.mysql.com/doc/refman/8.4/en/create-view.html)
-- [SQLAlchemy ORM 入门](https://docs.sqlalchemy.org/en/20/orm/quickstart.html)
+- [MySQL 8.4 表关联与 JOIN 语法](https://dev.mysql.com/doc/refman/8.4/en/join.html)
+- [MySQL 官方 APT 安装与本机认证](https://dev.mysql.com/doc/refman/8.4/en/linux-installation-apt-repo.html)
 
 ---
 

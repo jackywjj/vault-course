@@ -62,13 +62,15 @@ curl -fsS --max-time 5 http://127.0.0.1:8080/
 openssl x509 -in "$HOME/r07-pair/frps.crt" -noout -fingerprint -sha256
 ```
 
-执行 `sudoedit` 时，只把 `serverAddr` 改成实际公网 IPv4。保留证书名 `frps-r07`，确认代理 `r07-status` 把公网 8088 转到 `127.0.0.1:8080`。保存退出，再用 `frp` 账户校验。
+执行 `sudoedit` 时，只把 `serverAddr` 改成实际公网 IPv4。保留证书名 `frps-r07`，确认代理 `r07-status` 把公网 8088 转到 `127.0.0.1:8080`。保存退出。用 `frp` 账户检查令牌和证书是否可读，再校验配置参数。
 
 ```bash
 cd /workdisk/debian13-lab
 sudo install -o root -g frp -m 0640 "$HOME"/r07-pair/{frp.token,frps.crt} /etc/frp/
 sudo install -o root -g frp -m 0640 frp/frpc.toml /etc/frp/
 sudoedit /etc/frp/frpc.toml
+sudo -u frp test -r /etc/frp/frp.token &&
+sudo -u frp test -r /etc/frp/frps.crt &&
 sudo -u frp /usr/local/bin/frpc verify -c /etc/frp/frpc.toml
 ```
 
