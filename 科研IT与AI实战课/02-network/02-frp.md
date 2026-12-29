@@ -1,6 +1,6 @@
 # 02　FRP 的连接与转发路径
 
-[课程目录](../index.md) / [网络与远程访问](../index.md#网络与远程访问)　·　课件 P02　·　2 分钟
+[课程目录](../index.md) / [网络与远程访问](../index.md#网络与远程访问)　·　课件 P03–P04　·　2 分钟
 
 校外同学想看 G07 小组的 R07 任务进度。实验室服务器只在本机提供进度页，校外电脑能访问的入口在公网服务器上。
 
@@ -18,6 +18,13 @@
 
 在公网机的云安全组和主机防火墙上同时限制来源。实验室无需新增公网入站端口。[课堂配置](../labs/network.md)里的 `allowPorts` 只管代理能占用哪些公网端口，来源 IP 要另行限制。
 
+## 注意事项
+
+- **防火墙拦截**　逐层核对云安全组和主机防火墙的入站端口与来源 IP。
+- **连上 VPN 后超时**　确认访问公网机走哪条路由，核对实际出口 IP 是否获准。
+- **端口用反了**　实验室的 frpc 连接 17007，校外浏览器访问 8088。
+- **隧道已通却打不开**　先在实验室机访问 127.0.0.1:8080，确认进度页在运行。
+
 ## 课堂自查
 
 先沿建连方向找到 17007，再从公网 8088 沿隧道追到实验室本机 8080。
@@ -31,6 +38,8 @@
 ## 参考资料
 
 - [frp 的 TCP 代理与端口映射](https://gofrp.org/zh-cn/docs/examples/ssh/)
+- [Microsoft Learn，VPN 路由决策](https://learn.microsoft.com/zh-cn/windows/security/operating-system-security/network-security/vpn/vpn-routing)
+- [AWS，安全组规则](https://docs.aws.amazon.com/zh_cn/vpc/latest/userguide/security-group-rules.html)
 
 ---
 

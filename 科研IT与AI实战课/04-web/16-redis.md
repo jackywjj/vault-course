@@ -1,6 +1,6 @@
 # 16　Redis 缓存与过期策略
 
-[课程目录](../index.md) / [Web 应用与数据库](../index.md#web-应用与数据库)　·　课件 P16　·　2 分钟
+[课程目录](../index.md) / [Web 应用与数据库](../index.md#web-应用与数据库)　·　课件 P31–P32　·　2 分钟
 
 频繁查询同一个任务时，可以把最近的结果短暂保存在 Redis。缓存命中时直接返回，未命中时查询数据库，再把结果写回缓存。
 
@@ -23,6 +23,13 @@ bash db.sh redis TTL course:task:R07
 
 [查看 Redis 配置与连通性检查](../labs/redis.md)
 
+## 注意事项
+
+- **第一次查询就命中缓存**　检查同一键的剩余时间，等上次练习的缓存自然过期。
+- **TTL 返回 -1**　键存在但未设过期时间，核对写入命令里的 EX 60。
+- **TTL 返回 -2**　键已不存在。核对键名和写入时间，区分过期与未写入。
+- **数据库更新后仍读到旧值**　比较缓存与数据库的状态，确认旧值何时失效。
+
 ## 课堂自查
 
 给键 course:task:R07 写入 done，设置 EX 60，再用 GET 和 TTL 观察变化。
@@ -37,6 +44,7 @@ bash db.sh redis TTL course:task:R07
 
 - [Redis 缓存读取流程](https://redis.io/docs/latest/develop/use-cases/cache-aside/)
 - [SET 过期参数](https://redis.io/docs/latest/commands/set/)
+- [Redis，TTL 返回值](https://redis.io/docs/latest/commands/ttl/)
 
 ---
 

@@ -1,6 +1,6 @@
 # 04　公网服务器的 frps 配置
 
-[课程目录](../index.md) / [网络与远程访问](../index.md#网络与远程访问)　·　课件 P04　·　4 分钟
+[课程目录](../index.md) / [网络与远程访问](../index.md#网络与远程访问)　·　课件 P07–P08　·　4 分钟
 
 在公网教学机上以 `worker` 登录。`frps` 接收实验室的连接，并为进度页开放一个代理端口。先确认 17007 和 8088 的来源限制已经生效。
 
@@ -50,6 +50,13 @@ cd /workdisk/debian13-lab
 sudo install -o root -g frp -m 0640 frp/frps.toml /etc/frp/
 sudo -u frp /usr/local/bin/frps verify -c /etc/frp/frps.toml
 ```
+
+## 注意事项
+
+- **启动时报端口占用**　查清谁在监听 17007，先与服务负责人核对用途。
+- **端口允许却仍超时**　allowPorts 限制代理端口，另查防火墙允许的来源。
+- **服务读不到证书**　以 frp 账户校验配置，检查目录访问权限和文件属组。
+- **传送认证材料**　只传令牌和证书，frps.key 始终留在公网机。
 
 ## 课堂自查
 
