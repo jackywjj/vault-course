@@ -2,7 +2,7 @@
 
 [课程目录](../index.md) / [实验附录](../index.md#实验附录)
 
-[第 11 节](../04-web/11-objects.md)的 `task.py` 只需 Python。其余程序在完成[数据库准备](database.md)后使用。Flask 在 8000 端口运行，Express 在 3000 端口运行。两个接口共用 `check_http.py`，Express 还需要[锁定清单](dependencies.md)。
+[第 11 节](../04-web/11-web-development.md)介绍请求如何到达应用。可先用 Python 运行 `task.py`，查看任务对象的编号和状态。其余程序在完成[数据库准备](database.md)后使用。Flask 在 8000 端口运行，Express 在 3000 端口运行。两个接口共用 `check_http.py`，Express 还需要[锁定清单](dependencies.md)。
 
 ## 配套文件
 

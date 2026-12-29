@@ -77,7 +77,7 @@ db.getUser("r07_reader").roles
 bash db.sh mongo
 ```
 
-返回两份任务文档的计数和 R07 的状态。继续[配置 Redis](redis.md)或返回[第 15 节](../04-web/15-mongodb.md)。
+返回两份任务文档的计数和 R07 的状态。继续[配置 Redis](redis.md)或返回[第 14 节](../04-web/14-mongodb.md)。
 
 ## 配套文件
 

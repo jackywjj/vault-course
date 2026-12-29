@@ -7,6 +7,7 @@
 ## 选择环境
 
 - **本机练习**　安装 Python 3.10 或更高版本。用 Bash 或 zsh 打开包含 `index.md` 和 `labs/` 的课程目录，直接执行下方的提取命令。
+- **Skill 练习**　提取文件后，可在 Codex 中打开 `debian13-lab`，按[第 22 节](../05-research/22-skill-creator.md)创建并测试 Skill。仅阅读或手工复核无需安装 Codex。
 - **双机实操**　先完成[教学机准备](debian.md)。在两台教学机上各以 `worker` 登录，进入 `/workdisk` 后执行同一段命令。实验室机的数据库环境需要另行准备。
 
 ## 提取课堂文件
@@ -21,7 +22,7 @@ import re
 
 names = "network linux database mysql mongodb redis web proxy research dependencies".split()
 docs = [Path("labs", n + ".md").read_text(encoding="utf-8") for n in names]
-if sha256("".join(docs).encode()).hexdigest() != "9fc9f61aae7f3c1c98dc21214aea637a3d14f116eb75509b7349bd32b73ba38e":
+if sha256("".join(docs).encode()).hexdigest() != "dd13c660353a288314ac2447363ba3933e745622b1a21f2fbe3fa07d19cb3462":
     raise SystemExit("附录校验失败，请核对下载版本与文件内容")
 files = re.findall(r"^### `([^`\n]+)`\n\n~~~~\w*\n(.*?)^~~~~$", "\n".join(docs), re.M | re.S)
 root = Path("debian13-lab")

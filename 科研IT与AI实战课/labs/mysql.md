@@ -41,7 +41,7 @@ bash mysql-reader.sh
 bash db.sh mysql < query.sql
 ```
 
-核对结果应依次显示 `start` 和 `finish` 两条事件。继续[配置 MongoDB](mongodb.md)或返回[第 14 节](../04-web/14-mysql.md)。
+核对结果应依次显示 `start` 和 `finish` 两条事件。继续[配置 MongoDB](mongodb.md)或返回[第 13 节](../04-web/13-mysql.md)。
 
 ## 配套文件
 

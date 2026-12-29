@@ -1,6 +1,6 @@
-# 17　Flask 路由与 SQLAlchemy 查询
+# 16　Flask 路由与 SQLAlchemy 查询
 
-[课程目录](../index.md) / [场景三 查询任务是否完成](../index.md#场景三-查询任务是否完成)　·　课件 P19　·　3 分钟
+[课程目录](../index.md) / [场景三 查询任务是否完成](../index.md#场景三-查询任务是否完成)　·　课件 P18　·　3 分钟
 
 Flask 把路径中的任务编号传给处理函数。缓存没有结果时，SQLAlchemy 按主键查询任务表，处理函数从返回的对象中读取状态。
 
@@ -45,4 +45,4 @@ python3 -m venv .venv
 
 ---
 
-[上一节](../04-web/16-redis.md)　·　[返回目录](../index.md)　·　[下一节](../04-web/18-api-tests.md)
+[上一节](../04-web/15-redis.md)　·　[返回目录](../index.md)　·　[下一节](../04-web/17-api-tests.md)

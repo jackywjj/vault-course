@@ -1,6 +1,6 @@
-# 20　Nginx 反向代理
+# 19　Nginx 反向代理
 
-[课程目录](../index.md) / [场景三 查询任务是否完成](../index.md#场景三-查询任务是否完成)　·　课件 P22　·　4 分钟
+[课程目录](../index.md) / [场景三 查询任务是否完成](../index.md#场景三-查询任务是否完成)　·　课件 P21　·　4 分钟
 
 Nginx 在本机 8081 端口接收请求，将 `/tasks/` 开头的路径转给 Flask。这里的 `proxy_pass` 只写上游地址和端口，保留原请求路径。
 
@@ -57,4 +57,4 @@ python3 ../web/check_http.py 8081
 
 ---
 
-[上一节](../04-web/19-express.md)　·　[返回目录](../index.md)　·　[下一节](../04-web/21-bad-gateway.md)
+[上一节](../04-web/18-express.md)　·　[返回目录](../index.md)　·　[下一节](../04-web/20-bad-gateway.md)

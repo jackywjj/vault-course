@@ -1,14 +1,14 @@
 # 科研 IT 与 AI 实战课
 
-玩AI的杰克叔叔 · 90 分钟 · 5 个场景 · 28 节 · 33 页课件
+玩AI的杰克叔叔 · 90 分钟 · 5 个场景 · 25 节 · 29 页课件
 
 [课件 PPTX](科研IT与AI实战课.pptx) · [课前准备](labs/prepare.md) · [实验附录](#实验附录)
 
 ## 课程目录
 
-点击节名阅读讲义，点击「注意事项」查看具体的排查步骤。课件在每个场景结束时用一页汇总要点。
+点击节名阅读讲义，点击「注意事项」查看具体的排查步骤。课件前四个场景各有一页注意事项，最后一个场景以电子表格复算收尾。
 
-[课程导读](#课程导读)　/　[远程访问](#场景一-从校外查看实验室进度)　/　[运行计算](#场景二-在服务器上运行计算)　/　[查询任务](#场景三-查询任务是否完成)　/　[核对文献](#场景四-核对文献中的研究方法)　/　[汇报耗时](#场景五-向课题组汇报运行耗时)
+[课程导读](#课程导读)　/　[远程访问](#场景一-从校外查看实验室进度)　/　[运行计算](#场景二-在服务器上运行计算)　/　[查询任务](#场景三-查询任务是否完成)　/　[AI 文件核对](#场景四-用-ai-提取并核对文件)　/　[复核耗时](#场景五-复核任务运行耗时)
 
 ## 课程导读
 
@@ -35,36 +35,31 @@
 
 ## 场景三 查询任务是否完成
 
-- [11　Python 的类与对象](04-web/11-objects.md) · [注意事项](04-web/11-objects.md#注意事项)　P13
-- [12　路由、控制器与模型](04-web/12-routing.md) · [注意事项](04-web/12-routing.md#注意事项)　P14
-- [13　数据模型与存储结构](04-web/13-models.md) · [注意事项](04-web/13-models.md#注意事项)　P15
-- [14　MySQL 的表关联与约束](04-web/14-mysql.md) · [注意事项](04-web/14-mysql.md#注意事项)　P16
-- [15　MongoDB 的文档与嵌套查询](04-web/15-mongodb.md) · [注意事项](04-web/15-mongodb.md#注意事项)　P17
-- [16　Redis 缓存与过期策略](04-web/16-redis.md) · [注意事项](04-web/16-redis.md#注意事项)　P18
-- [17　Flask 路由与 SQLAlchemy 查询](04-web/17-flask.md) · [注意事项](04-web/17-flask.md#注意事项)　P19
-- [18　接口测试与异常处理](04-web/18-api-tests.md) · [注意事项](04-web/18-api-tests.md#注意事项)　P20
-- [19　用 Express 和 MongoDB 实现同一接口](04-web/19-express.md) · [注意事项](04-web/19-express.md#注意事项)　P21
-- [20　Nginx 反向代理](04-web/20-nginx.md) · [注意事项](04-web/20-nginx.md#注意事项)　P22
-- [21　排查 502 错误](04-web/21-bad-gateway.md) · [注意事项](04-web/21-bad-gateway.md#注意事项)　P23
+- [11　Web 应用开发](04-web/11-web-development.md) · [注意事项](04-web/11-web-development.md#注意事项)　P13
+- [12　数据模型与存储结构](04-web/12-models.md) · [注意事项](04-web/12-models.md#注意事项)　P14
+- [13　MySQL 的表关联与约束](04-web/13-mysql.md) · [注意事项](04-web/13-mysql.md#注意事项)　P15
+- [14　MongoDB 的文档与嵌套查询](04-web/14-mongodb.md) · [注意事项](04-web/14-mongodb.md#注意事项)　P16
+- [15　Redis 缓存与过期策略](04-web/15-redis.md) · [注意事项](04-web/15-redis.md#注意事项)　P17
+- [16　Flask 路由与 SQLAlchemy 查询](04-web/16-flask.md) · [注意事项](04-web/16-flask.md#注意事项)　P18
+- [17　接口测试与异常处理](04-web/17-api-tests.md) · [注意事项](04-web/17-api-tests.md#注意事项)　P19
+- [18　用 Express 和 MongoDB 实现同一接口](04-web/18-express.md) · [注意事项](04-web/18-express.md#注意事项)　P20
+- [19　Nginx 反向代理](04-web/19-nginx.md) · [注意事项](04-web/19-nginx.md#注意事项)　P21
+- [20　排查 502 错误](04-web/20-bad-gateway.md) · [注意事项](04-web/20-bad-gateway.md#注意事项)　P22
 
-本场景的注意事项汇总见课件 P24。
+本场景的注意事项汇总见课件 P23。
 
-## 场景四 核对文献中的研究方法
+## 场景四 用 AI 提取并核对文件
 
-- [22　用 AI 提取并核对文献依据](05-research/22-evidence.md) · [注意事项](05-research/22-evidence.md#注意事项)　P25
+- [21　用 AI 提取并核对文件](05-research/21-file-review.md) · [注意事项](05-research/21-file-review.md#注意事项)　P24
+- [22　用 Skill Creator 创建自己的 Skill](05-research/22-skill-creator.md) · [注意事项](05-research/22-skill-creator.md#注意事项)　P25
 
 本场景的注意事项汇总见课件 P26。
 
-## 场景五 向课题组汇报运行耗时
+## 场景五 复核任务运行耗时
 
 - [23　数据完整性检查](05-research/23-integrity.md) · [注意事项](05-research/23-integrity.md#注意事项)　P27
 - [24　验证 AI 生成的分析脚本](05-research/24-validation.md) · [注意事项](05-research/24-validation.md#注意事项)　P28
-- [25　图表选择与数据标注](05-research/25-charts.md) · [注意事项](05-research/25-charts.md#注意事项)　P29
-- [26　研究结论的证据边界](05-research/26-reporting.md) · [注意事项](05-research/26-reporting.md#注意事项)　P30
-- [27　独立复算与结果复现](05-research/27-reproduction.md) · [注意事项](05-research/27-reproduction.md#注意事项)　P31
-- [28　缺失值与统计口径](05-research/28-missing-values.md) · [注意事项](05-research/28-missing-values.md#注意事项)　P32
-
-本场景的注意事项汇总见课件 P33。
+- [25　缺失值与统计口径](05-research/25-missing-values.md) · [注意事项](05-research/25-missing-values.md#注意事项)　P29
 
 ## 实验附录
 
@@ -72,4 +67,4 @@
 - **远程访问与任务**　[FRP 拓扑图](assets/frp.png) · [双机配置](labs/network.md) · [Linux 日志](labs/linux.md)
 - **数据服务**　[准备环境](labs/database.md) · [MySQL](labs/mysql.md) · [MongoDB](labs/mongodb.md) · [Redis](labs/redis.md)
 - **Web 应用**　[接口与测试](labs/web.md) · [Nginx](labs/proxy.md) · [Node.js 依赖](labs/dependencies.md)
-- **科研复核**　[计时数据与复算脚本](labs/research.md)
+- **科研复核**　[模拟方法文件、计时数据与复算脚本](labs/research.md)

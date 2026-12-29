@@ -46,7 +46,7 @@ bash db.sh redis PING
 
 应全部为 `enabled` 和 `active`。MySQL 任务计数为 2，MongoDB 先显示计数 `2`，再显示 `R07` 的一份完整文档，Redis 返回 `PONG`。经批准重启后，不手动启动，重复本框。日志用 `sudo journalctl -b -u mysql -u mongod -u redis-server -n 30 --no-pager`。
 
-继续[缓存与过期策略](../04-web/16-redis.md)。
+继续[缓存与过期策略](../04-web/15-redis.md)。
 
 ## 配套文件
 

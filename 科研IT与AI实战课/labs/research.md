@@ -1,8 +1,10 @@
-# 计时数据与复算脚本
+# 模拟方法文件、计时数据与复算脚本
 
 [课程目录](../index.md) / [实验附录](../index.md#实验附录)
 
-[第 22 至 28 节](../05-research/22-evidence.md)围绕同一任务的运行记录。方法段是虚构材料，计时表中空白表示没有测量值。检查脚本只读原文件，在 Python 3.10 以上环境可离线运行。
+[第 21 节](../05-research/21-file-review.md)用模拟文件 `data/method.txt` 练习摘录，[第 22 节](../05-research/22-skill-creator.md)用同一文件测试自己的 Skill。
+
+[第 23 节](../05-research/23-integrity.md)检查计时表，[第 24 节](../05-research/24-validation.md)验证脚本，[第 25 节](../05-research/25-missing-values.md)用电子表格复算。计时表中的空白表示没有测量值。检查脚本只读原文件，可用 Python 3.10 或更高版本离线运行。
 
 ## 配套文件
 

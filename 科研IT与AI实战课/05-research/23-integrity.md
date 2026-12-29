@@ -1,6 +1,6 @@
 # 23　数据完整性检查
 
-[课程目录](../index.md) / [场景五 向课题组汇报运行耗时](../index.md#场景五-向课题组汇报运行耗时)　·　课件 P27　·　4 分钟
+[课程目录](../index.md) / [场景五 复核任务运行耗时](../index.md#场景五-复核任务运行耗时)　·　课件 P27　·　4 分钟
 
 统计前先明确一行代表什么。以任务计时为例，每轮运行应有一个唯一编号。只检查总行数，无法判断哪些编号重复、哪些记录缺失。
 
@@ -38,4 +38,4 @@ cat data/timings.csv
 
 ---
 
-[上一节](../05-research/22-evidence.md)　·　[返回目录](../index.md)　·　[下一节](../05-research/24-validation.md)
+[上一节](../05-research/22-skill-creator.md)　·　[返回目录](../index.md)　·　[下一节](../05-research/24-validation.md)

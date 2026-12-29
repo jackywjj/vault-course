@@ -1,6 +1,6 @@
 # 24　验证 AI 生成的分析脚本
 
-[课程目录](../index.md) / [场景五 向课题组汇报运行耗时](../index.md#场景五-向课题组汇报运行耗时)　·　课件 P28　·　5 分钟
+[课程目录](../index.md) / [场景五 复核任务运行耗时](../index.md#场景五-复核任务运行耗时)　·　课件 P28　·　5 分钟
 
 验收 AI 生成的代码时，先写下哪些输入必须被拒绝，再检查正常输入的输出。即使最后的平均数看起来合理，也要确认分母和异常处理方式。
 
@@ -39,4 +39,4 @@ python3 research/check.py data/timings.csv
 
 ---
 
-[上一节](../05-research/23-integrity.md)　·　[返回目录](../index.md)　·　[下一节](../05-research/25-charts.md)
+[上一节](../05-research/23-integrity.md)　·　[返回目录](../index.md)　·　[下一节](../05-research/25-missing-values.md)
