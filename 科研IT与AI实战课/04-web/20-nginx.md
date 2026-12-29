@@ -1,0 +1,53 @@
+# 20　Nginx 反向代理
+
+[课程目录](../index.md) / [Web 应用与数据库](../index.md#web-应用与数据库)　·　课件 P20　·　4 分钟
+
+Nginx 在本机 8081 端口接收请求，将 `/tasks/` 开头的路径转给 Flask。这里的 `proxy_pass` 只写上游地址和端口，保留原请求路径。
+
+## 准备独立实例
+
+在实验室机终端 B 以 `worker` 操作。先确认直连 Flask 正常、8081 空闲。下面的步骤只在课堂目录中解包 Nginx，系统依赖仍通过 apt 安装。
+
+```bash
+cd /workdisk/debian13-lab/nginx
+curl -i http://127.0.0.1:8000/tasks/R07
+ss -ltn 'sport = :8081'
+sudo apt install libcrypt1 libpcre2-8-0 libssl3t64 zlib1g iproute2
+mkdir -p packages run
+(cd packages && apt download nginx && dpkg-deb -x nginx_*.deb ../local)
+```
+
+## 验证转发
+
+先读[完整配置](../labs/proxy.md)，核对 `listen`、`location` 和 `proxy_pass`。在同一终端定义函数，先检查语法，再启动。
+
+```bash
+labnginx() {
+  local root=/workdisk/debian13-lab/nginx
+  "$root/local/usr/sbin/nginx" -p "$root/" -c nginx.conf -e stderr "$@"
+}
+labnginx -t && labnginx
+curl -i http://127.0.0.1:8081/tasks/R07
+python3 ../web/check_http.py 8081
+```
+
+`labnginx` 只在当前终端生效。下一节继续使用该终端。
+
+## 课堂自查
+
+用 labnginx -t 检查独立配置，启动后对比 8000 与 8081 的 /tasks/R07。
+
+**核对结果**　两个地址均返回 200，task_id 为 R07，status 为 done。
+
+## AI 提示词
+
+> 写 Nginx 配置，只监听 127.0.0.1:8081，将 /tasks/ 原样转给本机 8000。解释 listen、location 和 proxy_pass。
+
+## 参考资料
+
+- [Nginx 代理模块](https://nginx.org/en/docs/http/ngx_http_proxy_module.html)
+- [配置检查及重载](https://nginx.org/en/docs/switches.html)
+
+---
+
+[上一节](../04-web/19-express.md)　·　[返回目录](../index.md)　·　[下一节](../04-web/21-bad-gateway.md)

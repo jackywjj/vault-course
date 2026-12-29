@@ -1,0 +1,50 @@
+# 21　排查 502 错误
+
+[课程目录](../index.md) / [Web 应用与数据库](../index.md#web-应用与数据库)　·　课件 P21　·　3 分钟
+
+收到 502 时，先确认上游能否直接响应，再查看代理实际尝试连接的地址。配置语法通过，也可能把请求送到了错误的端口。
+
+## 从日志找目标地址
+
+在实验室机终端 B 以 `worker` 操作。`error-502.txt` 是[模拟故障日志](../labs/proxy.md)，`run/error.log` 是当前实例的日志，两者应分开看。
+
+```bash
+cd /workdisk/debian13-lab/nginx
+curl -i http://127.0.0.1:8000/tasks/R07
+cat error-502.txt
+grep proxy_pass nginx.conf
+tail -n 10 run/error.log
+```
+
+模拟日志指向 8001，Flask 实际监听 8000。随课配置已经正确。仅在本机配置确有偏差时修改，保留原文件以便回退。
+
+## 重载与复测
+
+继续使用[上一节的启动函数](20-nginx.md)。
+
+```bash
+labnginx -t && labnginx -s reload
+curl -i http://127.0.0.1:8081/tasks/R07
+curl -i http://127.0.0.1:8081/tasks/R99
+```
+
+检查错误响应的正文，确认请求真正到达应用。完成后执行 `labnginx -s quit`，再到终端 A 按 `Ctrl+C` 停止 Flask。
+
+## 课堂自查
+
+对照 error-502.txt 与 proxy_pass，确认目标为 8000，执行 labnginx -t 检查，通过后用 labnginx -s reload 重载。
+
+**核对结果**　经 8081 查询 R07 应返回 200 和 done，R99 应返回应用定义的 404。
+
+## AI 提示词
+
+> 直连 8000 返回 200，经 8081 返回 502，日志显示上游 8001 拒绝连接。列出证据、最小修正和复测预期。
+
+## 参考资料
+
+- [Nginx 代理模块](https://nginx.org/en/docs/http/ngx_http_proxy_module.html)
+- [配置检查及重载](https://nginx.org/en/docs/switches.html)
+
+---
+
+[上一节](../04-web/20-nginx.md)　·　[返回目录](../index.md)　·　[下一节](../05-research/22-evidence.md)
