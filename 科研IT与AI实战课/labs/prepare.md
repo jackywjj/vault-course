@@ -22,7 +22,7 @@ import re
 
 names = "network linux database mysql mongodb redis web proxy research dependencies".split()
 docs = [Path("labs", n + ".md").read_text(encoding="utf-8") for n in names]
-if sha256("".join(docs).encode()).hexdigest() != "6d44c6320af37e62ef4ac8a8c9d3c3fa1d60d91beb586274c76b43d9072fdaad":
+if sha256("".join(docs).encode()).hexdigest() != "48c68bf72dc3a6ec3977973e74a5234bc626fe7c0d448cf444ab5be375aab13a":
     raise SystemExit("附录校验失败，请核对下载版本与文件内容")
 files = re.findall(r"^### `([^`\n]+)`\n\n~~~~\w*\n(.*?)^~~~~$", "\n".join(docs), re.M | re.S)
 root = Path("debian13-lab")
